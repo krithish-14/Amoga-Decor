@@ -829,7 +829,24 @@ ul { list-style: none; }
 .footer__gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .footer__gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; transition: transform .4s, opacity .4s; }
 .footer__gallery img:hover { transform: scale(1.06); }
-.footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 22px; border-top: 1px solid rgba(255, 255, 255, .22); font-size: 13px; }
+.footer__bottom {
+  display: flex;
+  justify-content: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  padding-bottom: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+  font-size: 13px;
+  color: rgba(255, 255, 255, .85);
+}
+.footer__bottom p { margin: 0; line-height: 1.5; }
+.footer__credit {
+  color: #6db3ff;
+  font-weight: 600;
+  transition: color .3s, opacity .3s;
+}
+.footer__credit:hover { color: #9dceff; }
 
 
 /* =========================================================
