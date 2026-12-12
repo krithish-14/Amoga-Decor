@@ -392,6 +392,7 @@
      --------------------------------------------------------- */
   const form = $(".form");
   const msg = $(".form__msg");
+  const WHATSAPP_NUMBER = "919840031401";
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     let ok = true;
@@ -405,8 +406,19 @@
       msg.textContent = "Please fill in your name, a valid email and phone number.";
       return;
     }
-    msg.textContent = "Thank you! Our designer will call you within 24 hours.";
-    form.reset();
+    const data = new FormData(form);
+    const lines = [
+      "New enquiry from Amoga Decor website",
+      "",
+      `Name: ${String(data.get("name") || "").trim()}`,
+      `Email: ${String(data.get("email") || "").trim()}`,
+      `Phone: ${String(data.get("phone") || "").trim()}`,
+      `Preferred decoration: ${String(data.get("style") || "").trim() || "Not specified"}`,
+      `Message: ${String(data.get("message") || "").trim() || "—"}`,
+    ];
+    msg.textContent = "Opening WhatsApp to send your request…";
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.location.href = url;
   });
   $$("input, textarea", form).forEach((f) => f.addEventListener("input", () => f.classList.remove("is-invalid")));
 
